@@ -1,90 +1,99 @@
 import './App.css';
-import Typewriter from 'typewriter-effect';
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Chat from './components/Chat/Chat';
-import { trackSocialClick, trackCalendlyScroll, trackScrollToTop, trackResumeView, trackScrollDepth, trackTimeOnPage, trackCalendlyEventScheduled } from './utils/analytics';
+import {
+  trackSocialClick,
+  trackCalendlyScroll,
+  trackScrollToTop,
+  trackResumeView,
+  trackScrollDepth,
+  trackTimeOnPage,
+  trackCalendlyEventScheduled,
+} from './utils/analytics';
+
+const EMAIL = 'tushar0837@gmail.com';
+const INDUSTRY_YEARS = 8;
+
+const calculateYearsOfExperience = () => {
+  const careerStartDate = new Date('2015-11-25');
+  const yearsDiff = (new Date() - careerStartDate) / (1000 * 60 * 60 * 24 * 365.25);
+  const decimalPart = yearsDiff - Math.floor(yearsDiff);
+  return decimalPart > 0.75 ? Math.ceil(yearsDiff) : Math.floor(yearsDiff);
+};
+
+const EXPERIENCE = [
+  {
+    period: '2019 — Present',
+    company: 'Flyhomes',
+    role: 'Staff Software Engineer',
+    summary:
+      'Agentic AI, backend architecture, sales pipeline and integrations for a US real-estate brokerage and mortgage platform. Developer of the Month.',
+  },
+  {
+    period: '2018 — 2019',
+    company: 'Think Future Technologies',
+    role: 'Software Engineer',
+    summary: 'Full-cycle mobile and web apps for domestic and international clients.',
+  },
+  {
+    period: '2015 — 2018',
+    company: 'Capgemini',
+    role: 'Senior Analyst',
+    summary: 'Test automation and tooling; mentored three analysts. Star of the Month.',
+  },
+];
+
+const STACK = [
+  'Python', 'FastAPI', 'Django', 'Ruby on Rails', 'React', 'React Native', 'PostgreSQL',
+  'Redis', 'Kafka', 'AWS', 'Google Cloud', 'Docker', 'LangGraph', 'LangChain', 'OpenAI',
+];
 
 function App() {
-  const calculateYearsOfExperience = () => {
-    const careerStartDate = new Date('2015-11-25');
-    const currentDate = new Date();
-    const yearsDiff = (currentDate - careerStartDate) / (1000 * 60 * 60 * 24 * 365.25);
-    const decimalPart = yearsDiff - Math.floor(yearsDiff);
-
-    return decimalPart > 0.75 ? Math.ceil(yearsDiff) : Math.floor(yearsDiff);
-  };
-
   const yearsOfExperience = calculateYearsOfExperience();
-  const [showScrollIndicator, setShowScrollIndicator] = useState(true);
 
   // Track time on page
   useEffect(() => {
     const startTime = Date.now();
-
-    const trackTime = () => {
-      const timeSpent = Math.floor((Date.now() - startTime) / 1000);
-      trackTimeOnPage(timeSpent);
-    };
-
-    // Track time when user leaves the page
+    const trackTime = () => trackTimeOnPage(Math.floor((Date.now() - startTime) / 1000));
     window.addEventListener('beforeunload', trackTime);
-
-    // Also track every 30 seconds for active sessions
-    const interval = setInterval(() => {
-      const timeSpent = Math.floor((Date.now() - startTime) / 1000);
-      if (timeSpent % 30 === 0) {
-        trackTimeOnPage(timeSpent);
-      }
-    }, 30000);
-
+    const interval = setInterval(trackTime, 30000);
     return () => {
       window.removeEventListener('beforeunload', trackTime);
       clearInterval(interval);
     };
   }, []);
 
-  // Track scroll depth
+  // Track scroll depth milestones (25/50/75/100%)
   useEffect(() => {
-    let maxScroll = 0;
+    const reached = new Set();
     const trackScroll = () => {
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const scrollPercentage = Math.floor((scrollTop / (documentHeight - windowHeight)) * 100);
-
-      if (scrollPercentage > maxScroll) {
-        maxScroll = scrollPercentage;
-        // Track milestones: 25%, 50%, 75%, 100%
-        if (scrollPercentage >= 25 && scrollPercentage < 50 && maxScroll < 50) {
-          trackScrollDepth(25);
-        } else if (scrollPercentage >= 50 && scrollPercentage < 75 && maxScroll < 75) {
-          trackScrollDepth(50);
-        } else if (scrollPercentage >= 75 && scrollPercentage < 100 && maxScroll < 100) {
-          trackScrollDepth(75);
-        } else if (scrollPercentage === 100) {
-          trackScrollDepth(100);
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const pct = Math.floor((window.scrollY / scrollable) * 100);
+      [25, 50, 75, 100].forEach((m) => {
+        if (pct >= m && !reached.has(m)) {
+          reached.add(m);
+          trackScrollDepth(m);
         }
-      }
+      });
     };
-
-    window.addEventListener('scroll', trackScroll);
+    window.addEventListener('scroll', trackScroll, { passive: true });
     return () => window.removeEventListener('scroll', trackScroll);
   }, []);
 
+  // Calendly embed script + booking event
   useEffect(() => {
     const script = document.createElement('script');
     script.src = 'https://assets.calendly.com/assets/external/widget.js';
     script.async = true;
     document.body.appendChild(script);
 
-    // Listen for Calendly events
     const handleCalendlyEvent = (e) => {
-      if (e.data.event === 'calendly.event_scheduled') {
+      if (e.data && e.data.event === 'calendly.event_scheduled') {
         trackCalendlyEventScheduled();
       }
     };
-
     window.addEventListener('message', handleCalendlyEvent);
 
     return () => {
@@ -93,202 +102,146 @@ function App() {
     };
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const bookMeetingBtn = document.querySelector('.book-meeting-btn');
-      if (bookMeetingBtn) {
-        const rect = bookMeetingBtn.getBoundingClientRect();
-        const isVisible = rect.top < window.innerHeight && rect.bottom >= 0;
-        setShowScrollIndicator(!isVisible);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Check initial state
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  // Handle URL hash navigation
+  // Deep link: /#book-meeting
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = window.location.hash;
-      if (hash === '#book-meeting') {
+      if (window.location.hash === '#book-meeting') {
         setTimeout(() => {
-          const section = document.getElementById('book-meeting');
-          if (section) {
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          document.getElementById('book-meeting')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 100);
       }
     };
-
-    // Check hash on initial load
     handleHashChange();
-
-    // Listen for hash changes
     window.addEventListener('hashchange', handleHashChange);
-
-    return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-    };
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const scrollToCalendly = () => {
-    trackCalendlyScroll();
-
-    // Update URL hash without triggering page jump
-    window.history.pushState(null, null, '#book-meeting');
-
-    const calendlySection = document.getElementById('book-meeting');
-    if (calendlySection) {
-      calendlySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const scrollToSection = (id, track) => (e) => {
+    e.preventDefault();
+    if (track) track();
+    window.history.pushState(null, null, `#${id}`);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const scrollToTop = () => {
+  const scrollToTop = (e) => {
+    e.preventDefault();
     trackScrollToTop();
-
-    // Remove hash from URL
     window.history.pushState(null, null, window.location.pathname);
-
-    // Try multiple methods to ensure compatibility
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'smooth'
-    });
-
-    // Fallback for older browsers
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const bookCall = scrollToSection('book-meeting', trackCalendlyScroll);
 
   return (
     <div className="App">
-      <div className="bg-grid-mobile" aria-hidden="true"></div>
+      <header className="site-header">
+        <nav className="container nav" aria-label="Main">
+          <a href="/" className="brand" onClick={scrollToTop}>tushar batra</a>
+          <div className="nav-links">
+            <a href="#experience" onClick={scrollToSection('experience')}>Experience</a>
+            <Link to="resume" target="_blank" onClick={() => trackResumeView()}>Résumé</Link>
+            <a href="#book-meeting" className="btn btn-outline btn-sm" onClick={bookCall}>Book a call</a>
+          </div>
+        </nav>
+      </header>
 
-      {/* Main Content - Semantic HTML5 */}
-      <main className="App-header" role="main">
-        {/* Hero Section */}
-        <header className="profile-section-mobile" aria-label="Profile Header">
-          <img
-            src="/pp_1.png"
-            alt="Tushar Batra - Full Stack Developer"
-            className="profile-picture-mobile"
-            loading="eager"
-          />
-        </header>
-
-        <article itemScope itemType="https://schema.org/Person">
-          <img
-            src="/pp_1.png"
-            alt="Tushar Batra - Full Stack Developer and AI Agent Developer"
-            className="profile-picture"
-            itemProp="image"
-            width="150"
-            height="150"
-            loading="eager"
-          />
-          <h1 className="name-title" itemProp="name">Tushar Batra</h1>
-          <div className="typewriter-container" role="status" aria-live="polite">
-            <Typewriter
-              changeDeleteSpeed={1000}
-              options={{
-                strings: ['More than a Web Developer', 'Located in India'],
-                autoStart: true,
-                loop: true,
-              }}
+      <main>
+        <section id="top" className="container hero" itemScope itemType="https://schema.org/Person">
+          <div className="hero-text">
+            <p className="eyebrow rise d1" itemProp="jobTitle">Staff Software Engineer</p>
+            <h1 className="hero-name rise d2" itemProp="name">Tushar Batra</h1>
+            <p className="hero-lede rise d3" itemProp="description">
+              I lead backend and AI engineering for US real-estate and mortgage products — Python and FastAPI
+              services, integrations, and LLM agents that take real work off people.
+            </p>
+            <p className="hero-meta rise d4">
+              {yearsOfExperience} years · {INDUSTRY_YEARS} in US brokerage &amp; mortgage tech · Staff Engineer at
+              Flyhomes · Bangalore
+            </p>
+            <div className="hero-actions rise d5">
+              <a href="#book-meeting" className="btn btn-primary" onClick={bookCall}>Book a 30-min call</a>
+              <Link to="resume" target="_blank" className="btn btn-outline" onClick={() => trackResumeView()}>
+                Résumé (PDF)
+              </Link>
+            </div>
+            <div className="hero-links rise d6">
+              <a
+                href="https://github.com/tushar0837"
+                target="_blank"
+                rel="noopener noreferrer"
+                itemProp="sameAs"
+                onClick={() => trackSocialClick('github')}
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/tushar0837/"
+                target="_blank"
+                rel="noopener noreferrer"
+                itemProp="sameAs"
+                onClick={() => trackSocialClick('linkedin')}
+              >
+                LinkedIn
+              </a>
+              <a href={`mailto:${EMAIL}`} itemProp="email" onClick={() => trackSocialClick('email')}>Email</a>
+            </div>
+          </div>
+          <div className="hero-photo-wrap">
+            <img
+              src="/pp_1.png"
+              alt="Tushar Batra"
+              className="hero-photo"
+              itemProp="image"
+              width="240"
+              height="240"
+              loading="eager"
             />
           </div>
-          <section className="summary-container">
-            <p className="summary" itemProp="description">
-              Full stack developer with {yearsOfExperience} years of experience, proficient in a range of technologies including LangGraph, AI Agents, RAG, React, React Native, Ruby on Rails, Python, AWS, Google Cloud, Kafka.
-            </p>
-          </section>
+        </section>
 
-          {/* Social Links Section */}
-          <nav className="social-links" aria-label="Social Media Links">
-            <a
-              href="https://www.linkedin.com/in/tushar0837/"
-              onClick={() => trackSocialClick('linkedin')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-button"
-              aria-label="Visit Tushar Batra's LinkedIn Profile"
-              itemProp="sameAs"
-            >
-              <i className="fab fa-linkedin" aria-hidden="true"></i>
-            </a>
-            <a
-              onClick={() => trackSocialClick('github')}
-              href="https://www.github.com/tushar0837/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-button"
-              aria-label="Visit Tushar Batra's GitHub Profile"
-              itemProp="sameAs"
-            >
-              <i className="fab fa-github" aria-hidden="true"></i>
-            </a>
-            <Link
-              to="resume"
-              target="_blank"
-              className="social-button"
-              aria-label="Download Tushar Batra's Resume (PDF)"
-              onClick={() => trackResumeView()}
-            >
-              <i className="fas fa-file-pdf" aria-hidden="true"></i>
-            </Link>
-          </nav>
-
-          <button
-            onClick={scrollToCalendly}
-            className="book-meeting-btn"
-            aria-label="Scroll to book a meeting section"
-          >
-            <i className="fas fa-calendar-alt" aria-hidden="true"></i>
-            Book a Meeting
-          </button>
-
-          <button
-            className={`scroll-down-indicator ${!showScrollIndicator ? 'hidden' : ''}`}
-            onClick={scrollToCalendly}
-            aria-label="Scroll down to see more content"
-            aria-hidden={!showScrollIndicator}
-          >
-            <i className="fas fa-chevron-down" aria-hidden="true"></i>
-          </button>
-        </article>
-
-        {/* Calendly Booking Section */}
-        <section id="book-meeting" className="calendly-section" aria-labelledby="calendly-heading">
-          <div className="section-header">
-            <h2 id="calendly-heading" className="section-title">Book a Meeting</h2>
-            <button
-              onClick={scrollToTop}
-              className="back-to-top-btn"
-              aria-label="Scroll back to top of page"
-            >
-              <i className="fas fa-arrow-up" aria-hidden="true"></i>
-              Back to Top
-            </button>
+        <section id="experience" className="container section" aria-labelledby="experience-heading">
+          <p className="section-label">01 — Experience</p>
+          <h2 id="experience-heading" className="visually-hidden">Experience</h2>
+          <div className="experience-grid">
+            {EXPERIENCE.map((job) => (
+              <article key={job.company} className="card reveal">
+                <p className="card-period">{job.period}</p>
+                <h3 className="card-company">{job.company}</h3>
+                <p className="card-role">{job.role}</p>
+                <p className="card-summary">{job.summary}</p>
+              </article>
+            ))}
           </div>
-          <div className="calendly-container">
+          <p className="stack reveal">Stack: {STACK.join(' · ')}</p>
+        </section>
+
+        <section id="book-meeting" className="container section contact" aria-labelledby="contact-heading">
+          <p className="section-label">02 — Contact</p>
+          <div className="contact-head reveal">
+            <h2 id="contact-heading" className="contact-title">Let's talk about your team or project.</h2>
+            <a href={`mailto:${EMAIL}`} className="contact-email" onClick={() => trackSocialClick('email')}>
+              {EMAIL}
+            </a>
+          </div>
+          <div className="calendly-frame reveal">
             <div
               className="calendly-inline-widget"
-              data-url="https://calendly.com/tushar0837?background_color=15203c&text_color=00d9f0&primary_color=59ccff"
+              data-url="https://calendly.com/tushar0837?hide_gdpr_banner=1&background_color=111827&text_color=e5e7eb&primary_color=3b82f6"
               role="region"
-              aria-label="Calendly booking widget"
+              aria-label="Book a meeting with Tushar on Calendly"
             ></div>
           </div>
         </section>
       </main>
 
-      {/* AI Chat Component */}
-      <aside aria-label="AI Assistant Chat">
+      <footer className="container site-footer">
+        <div className="footer-inner">
+          <span>© {new Date().getFullYear()} Tushar Batra</span>
+          <a href="/" onClick={scrollToTop}>Back to top ↑</a>
+        </div>
+      </footer>
+
+      <aside aria-label="Ask about my experience">
         <Chat />
       </aside>
     </div>
