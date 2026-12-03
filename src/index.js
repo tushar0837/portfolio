@@ -22,8 +22,8 @@ const Resume = () => {
   }, [navigate]);
 };
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
+const container = document.getElementById('root');
+const app = (
   <Router>
     <Routes>
       <Route exact path='/' element={<App />}></Route>
@@ -32,6 +32,14 @@ root.render(
     </Routes>
   </Router>
 );
+
+// The build pre-renders the home page into index.html (scripts/prerender.js) so
+// search engines and AI crawlers see real content; hydrate that markup if present.
+if (container.hasChildNodes() && window.location.pathname === '/') {
+  ReactDOM.hydrateRoot(container, app);
+} else {
+  ReactDOM.createRoot(container).render(app);
+}
 
 // Send Core Web Vitals to Google Analytics for SEO monitoring
 // Learn more: https://bit.ly/CRA-vitals

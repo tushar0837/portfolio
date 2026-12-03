@@ -149,6 +149,10 @@ export const generateSessionId = () => {
  */
 export const getOrCreateSessionId = () => {
   const storageKey = 'chat_session_id';
+  // No localStorage during build-time pre-rendering
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return generateSessionId();
+  }
   let sessionId = localStorage.getItem(storageKey);
 
   if (!sessionId) {
