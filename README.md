@@ -20,15 +20,19 @@ REACT_APP_CHAT_API_URL=http://localhost:8000
 
 ### FastAPI Backend
 
-The chat expects a FastAPI endpoint at `/chat` that accepts:
-```json
-{
-  "question": "Your question here",
-  "session_id": "unique_session_id"
-}
+The chat calls the backend ([portfolio-backend](https://github.com/tushar0837/portfolio-backend), deployed on Cloud Run) with:
+
+```
+GET /chat?question=<url-encoded question>&session_id=<session id>
+X-API-Token: <REACT_APP_LOCALHOST_TOKEN>   (required only from localhost)
 ```
 
-The backend should support streaming responses for a smooth chat experience.
+The response is streamed as Server-Sent Events. Text containing line breaks is sent as several
+`data:` lines in one event, which the client joins with `\n`; the stream ends with `data: [DONE]`.
+`429` means the visitor hit the rate limit.
+
+If you change the backend URL, also update `connect-src` in the Content-Security-Policy in `firebase.json`,
+and make sure the site's origin is in the backend's `ALLOWED_ORIGINS`.
 
 ### Features
 

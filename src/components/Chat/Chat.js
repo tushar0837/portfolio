@@ -4,6 +4,15 @@ import { sendChatMessage, getOrCreateSessionId, clearSession } from '../../servi
 import { trackChatOpen, trackChatClose, trackChatMessage, trackChatSuggestion, trackChatClear } from '../../utils/analytics';
 import './Chat.css';
 
+// Show rate-limit / validation messages as-is; hide anything technical
+const friendlyError = (error) => {
+  const message = error && error.message ? error.message : '';
+  if (message.startsWith('Too many messages') || message.startsWith('Question')) {
+    return message;
+  }
+  return 'Sorry, I encountered an error. Please try again.';
+};
+
 const Chat = () => {
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
@@ -169,7 +178,7 @@ const Chat = () => {
       setMessages(prev =>
         prev.map(msg =>
           msg.id === botMessageId
-            ? { ...msg, text: 'Sorry, I encountered an error. Please try again.' }
+            ? { ...msg, text: friendlyError(error) }
             : msg
         )
       );
@@ -259,7 +268,7 @@ const Chat = () => {
         setMessages(prev =>
           prev.map(msg =>
             msg.id === botMessageId
-              ? { ...msg, text: 'Sorry, I encountered an error. Please try again.' }
+              ? { ...msg, text: friendlyError(error) }
               : msg
           )
         );
