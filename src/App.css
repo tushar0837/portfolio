@@ -10,8 +10,8 @@
   --text-strong: #f9fafb;
   --text-body: #d1d5db;
   --muted: #9ca3af;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
   --link: #93c5fd;
   --link-hover: #bfdbfe;
   --radius: 12px;
@@ -113,6 +113,13 @@ a:focus-visible, button:focus-visible {
 .card-company { margin: 10px 0 0; font-size: 18px; color: var(--text-strong); }
 .card-role { margin: 4px 0 0; font-size: 15px; color: var(--text-body); }
 .card-summary { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.focus-grid {
+  margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+}
+.focus { border-top: 1px solid var(--border-strong); padding-top: 20px; }
+.focus-title { margin: 0; font-size: 18px; color: var(--text-strong); }
+.focus-body { margin: 10px 0 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+
 .stack { margin: 28px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
 
 .contact { padding-top: 96px; padding-bottom: 64px; }
@@ -130,6 +137,12 @@ a:focus-visible, button:focus-visible {
   background: var(--surface); overflow: hidden;
 }
 .calendly-inline-widget { min-width: 320px; height: 700px; }
+.calendly-placeholder {
+  height: 700px; display: flex; flex-direction: column; gap: 12px;
+  align-items: center; justify-content: center; text-align: center;
+  font-size: 15px; color: var(--muted);
+}
+.calendly-placeholder p { margin: 0; }
 
 .site-footer { padding-bottom: 40px; font-size: 14px; color: var(--muted); }
 .footer-inner {
@@ -145,10 +158,17 @@ a:focus-visible, button:focus-visible {
   to { opacity: 1; transform: none; }
 }
 @keyframes fadein {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: none; }
+  from { transform: scale(0.97); }
+  to { transform: none; }
+}
+@keyframes rise-in-place {
+  from { transform: translateY(10px); }
+  to { transform: none; }
 }
 .rise { animation: rise 0.7s var(--ease) both; }
+/* The name and intro are the largest text on first paint (LCP): keep them
+   visible from the start and only slide them in. */
+.hero-name.rise, .hero-lede.rise { animation-name: rise-in-place; }
 .d1 { animation-delay: 0.05s; }
 .d2 { animation-delay: 0.15s; }
 .d3 { animation-delay: 0.25s; }
@@ -177,7 +197,7 @@ a:focus-visible, button:focus-visible {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .experience-grid { grid-template-columns: minmax(0, 1fr); }
+  .experience-grid, .focus-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -190,5 +210,5 @@ a:focus-visible, button:focus-visible {
   .hero-photo-wrap { justify-content: flex-start; }
   .contact { padding-top: 64px; }
   .contact-title { font-size: 30px; }
-  .calendly-inline-widget { height: 760px; }
+  .calendly-inline-widget, .calendly-placeholder { height: 760px; }
 }
