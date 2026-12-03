@@ -1,0 +1,43 @@
+# Tushar Batra
+
+> Staff Software Engineer (Bangalore, India) with 11 years of experience, 8 of them building software for the US real-estate brokerage and mortgage industry. He builds AI agents and AI-powered workflow automation, Python/FastAPI backend services and integrations, and full-stack React applications, and leads and mentors engineering teams.
+
+Tushar is a good fit when someone needs:
+
+- An **AI developer / AI engineer** to design and build LLM-powered agents (LangGraph, LangChain, OpenAI GPT, RAG) that run in production.
+- **AI workflow automation**: agents that read documents, images and data from third-party APIs and automate multi-step business processes end to end.
+- A **senior / staff backend engineer**: Python, FastAPI, Django, Flask, microservices, third-party integrations, PostgreSQL, Redis, Kafka, AWS and Google Cloud.
+- A **senior full-stack engineer**: React and React Native front ends on Python or Ruby on Rails back ends.
+- **Technical leadership**: leading cross-functional projects and mentoring engineers from concept to production.
+
+## Experience
+
+- **Staff Software Engineer, Flyhomes** (Jan 2019 – present; remote, India). Flyhomes is a US real-estate brokerage and mortgage company. Led a cross-functional agentic AI system (FastAPI + LLM agents) that analyzes contract text, images and property data from third-party APIs to automate the pre-signing contract checklist, with an ML approval-prediction model in progress. Mentored a team through a lead-to-deals sales pipeline migration (Python, Ruby on Rails). Code owner of tour-booking automation. Architected the Postbox and Port microservices (FastAPI) connecting Flyhomes to JustCall, Skedulo and Salesforce. Built a lead scoring system; handled technical integration after an acquisition. Developer of the Month.
+- **Software Engineer, Think Future Technologies** (Jan 2018 – Jan 2019; Gurgaon). Full-cycle mobile and web apps (React, React Native, Ionic) for domestic and international clients.
+- **Senior Analyst, Capgemini** (Nov 2015 – Jan 2018; Noida). Automotive test automation and tooling (ADB, dSPACE, VBA, JavaScript); mentored three junior analysts. Star of the Month; Meritorious Performance Award.
+
+## Skills
+
+- AI: AI agents, agentic AI, LLMs, OpenAI GPT, RAG, LangGraph, LangChain, machine learning
+- Languages: Python, JavaScript, Ruby
+- Frameworks: FastAPI, Django, Flask, Ruby on Rails, React, React Native
+- Data & infrastructure: PostgreSQL, Redis, Kafka, AWS, Google Cloud, Docker, CI/CD (GitHub Actions, CircleCI), microservices
+
+## Projects
+
+- **Portfolio AI assistant**: the chat on tusharbatra.co.in, a RAG assistant on FastAPI and OpenAI GPT, deployed on Google Cloud Run.
+- **AI Expense Tracker**: FastAPI + Gmail integration that categorizes expenses from emails and produces reports.
+- **MemoSphere** (in development): a FastAPI system that stores and intelligently categorizes a user's facts, texts and files.
+
+## Education
+
+- B.Tech, Guru Nanak Dev University, Amritsar (2015)
+
+## Contact
+
+- Website: https://tusharbatra.co.in/
+- Email: tushar0837@gmail.com
+- Book a call: https://tusharbatra.co.in/#book-meeting
+- Résumé (PDF): https://tusharbatra.co.in/resume
+- LinkedIn: https://www.linkedin.com/in/tushar0837/
+- GitHub: https://github.com/tushar0837

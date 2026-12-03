@@ -2,340 +2,156 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' http://localhost:8000 https://portfolio-chatbot-51612924116.us-central1.run.app https://*.tusharbatra.com https://www.google-analytics.com https://www.googletagmanager.com; frame-src https://assets.calendly.com https://calendly.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://assets.calendly.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' http://localhost:8000 https://portfolio-chatbot-51612924116.us-central1.run.app https://www.google-analytics.com https://www.googletagmanager.com; frame-src https://assets.calendly.com https://calendly.com;">
     <meta http-equiv="Permissions-Policy" content="payment=(self https://calendly.com https://assets.calendly.com), geolocation=(), microphone=(), camera=()">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-    <!-- Preconnect for Performance (Critical) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-    <link rel="dns-prefetch" href="https://assets.calendly.com" />
-
-    <!-- Prefetch critical resources -->
-    <link rel="prefetch" href="https://assets.calendly.com/assets/external/widget.js" />
-
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b0f17'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='%2393c5fd' font-family='monospace' font-weight='bold'>TB</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b0f17" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f17" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="format-detection" content="telephone=no" />
-
-    <!-- SEO Meta Tags -->
-    <link rel="canonical" href="https://tusharbatra.com/" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
-    <meta name="bingbot" content="index, follow" />
+    <title>Tushar Batra — Staff Software Engineer · AI Agents &amp; Backend</title>
     <meta
       name="description"
-      content="Tushar Batra - Staff Software Engineer (Backend & AI) with 11 years of experience in React, React Native, Ruby on Rails, Python, AWS, Google Cloud, Kafka, and AI Integration. Specialized in Product Architecture and AI Development."
+      content="Tushar Batra is a Staff Software Engineer with 11 years of experience building AI agents, AI workflow automation and Python/FastAPI backends, plus full-stack React apps. Based in Bangalore, India."
     />
-    <meta name="keywords" content="Staff Software Engineer, Backend Engineer, AI Engineer, Full Stack Developer, React Developer, React Native, Ruby on Rails, Python, AWS, Google Cloud, Kafka, Web Development, Mobile Development, Tushar Batra, Software Engineer, India, Freelance Developer, Technical Consultant, AI Agent Developer, AI Development, Artificial Intelligence, Product Architecture, LangChain, LangGraph, RAG, OpenAI, Gemini AI, AI Integration, Machine Learning, AI Agents" />
     <meta name="author" content="Tushar Batra" />
-    <meta name="language" content="English" />
-    <meta name="revisit-after" content="7 days" />
-    <meta name="rating" content="general" />
-    <meta name="geo.region" content="IN" />
-    <meta name="geo.placename" content="India" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="alternate" hreflang="en" href="https://tusharbatra.com/" />
-    <link rel="alternate" hreflang="x-default" href="https://tusharbatra.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://tusharbatra.co.in/" />
+    <link rel="alternate" type="text/plain" title="LLM-readable profile" href="https://tusharbatra.co.in/llms.txt" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tusharbatra.com/" />
-    <meta property="og:title" content="Tushar Batra | Staff Software Engineer (Backend & AI)" />
-    <meta property="og:site_name" content="Tushar Batra Portfolio" />
-    <meta property="og:description" content="Staff Software Engineer (Backend & AI) with 11 years of experience. Specialized in React, React Native, Ruby on Rails, Python, AWS, AI Integration, and Product Architecture." />
-    <meta property="og:image" content="https://tusharbatra.com/pp.png" />
-    <meta property="og:image:secure_url" content="https://tusharbatra.com/pp.png" />
-    <meta property="og:image:type" content="image/png" />
+    <!-- Performance: fonts load without blocking the first paint -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <link rel="preload" as="image" href="/headshot.webp" type="image/webp" fetchpriority="high" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b0f17'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='%2393c5fd' font-family='monospace' font-weight='bold'>TB</text></svg>" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/headshot.jpg" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <meta name="theme-color" content="#0b0f17" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Open Graph / LinkedIn / Facebook -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://tusharbatra.co.in/" />
+    <meta property="og:site_name" content="Tushar Batra" />
+    <meta property="og:title" content="Tushar Batra — Staff Software Engineer · AI Agents & Backend" />
+    <meta property="og:description" content="Staff Software Engineer with 11 years of experience: AI agents and workflow automation, Python/FastAPI backends, and full-stack React apps." />
+    <meta property="og:image" content="https://tusharbatra.co.in/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tushar Batra - Staff Software Engineer" />
+    <meta property="og:image:alt" content="Tushar Batra — Staff Software Engineer: backend, AI agents and workflow automation" />
     <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Tushar" />
+    <meta property="profile:last_name" content="Batra" />
 
-    <!-- Twitter -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://tusharbatra.com/" />
-    <meta name="twitter:title" content="Tushar Batra | Staff Software Engineer (Backend & AI)" />
-    <meta name="twitter:description" content="Staff Software Engineer (Backend & AI) with 11 years of experience. Specialized in React, React Native, Ruby on Rails, Python, AWS, AI Integration, and Product Architecture." />
-    <meta name="twitter:image" content="https://tusharbatra.com/pp.png" />
-    <meta name="twitter:image:alt" content="Tushar Batra - Staff Software Engineer" />
-    <meta name="twitter:creator" content="@tushar0837" />
-    <meta name="twitter:site" content="@tushar0837" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/pp.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <meta name="twitter:title" content="Tushar Batra — Staff Software Engineer · AI Agents & Backend" />
+    <meta name="twitter:description" content="Staff Software Engineer with 11 years of experience: AI agents and workflow automation, Python/FastAPI backends, and full-stack React apps." />
+    <meta name="twitter:image" content="https://tusharbatra.co.in/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Tushar Batra — Staff Software Engineer: backend, AI agents and workflow automation" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-      <!-- Google tag (gtag.js) -->
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDMYY7S7P1"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-XDMYY7S7P1');
-      </script>
-
-    <!-- Structured Data - Enhanced Schema.org -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Tushar Batra",
-      "url": "https://tusharbatra.com",
-      "image": "https://tusharbatra.com/pp.png",
-      "jobTitle": "Staff Software Engineer (Backend & AI)",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Flyhomes"
-      },
-      "description": "Staff software engineer with 11 years of experience, 8 of them in the US real-estate brokerage and mortgage industry, proficient in React, React Native, Ruby on Rails, Python, AWS, Google Cloud, Kafka, and AI Integration. Specialized in building scalable web and mobile applications, AI agents, and product architecture.",
-      "knowsAbout": [
-        "AI Agent Development",
-        "Artificial Intelligence",
-        "Product Architecture",
-        "LangGraph",
-        "RAG Systems",
-        "React",
-        "React Native",
-        "Ruby on Rails",
-        "Python",
-        "AWS",
-        "Google Cloud",
-        "Kafka",
-        "Web Development",
-        "Mobile Development",
-        "JavaScript",
-        "TypeScript",
-        "Node.js",
-        "FastAPI",
-        "LangChain",
-        "OpenAI",
-        "Gemini AI",
-        "AI Integration",
-        "Machine Learning",
-        "Microservices",
-        "DevOps",
-        "CI/CD",
-        "Docker",
-        "Kubernetes",
-        "Chatbot Development"
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/in/tushar0837/",
-        "https://www.github.com/tushar0837/"
-      ],
-      "email": "mailto:tushar0837@gmail.com",
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "Guru Nanak Dev University, Amritsar"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "IN"
-      },
-      "knowsLanguage": ["English", "Hindi", "Punjabi"],
-      "hasOccupation": {
-        "@type": "Occupation",
-        "name": "Staff Software Engineer (Backend & AI)",
-        "occupationalCategory": "15-1252.00",
-        "skills": "React, React Native, Ruby on Rails, Python, AWS, Google Cloud, Kafka, AI Agent Development, Product Architecture, AI Integration, LangChain, LangGraph, RAG, OpenAI, Web Development, Mobile Development"
-      }
-    }
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDMYY7S7P1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XDMYY7S7P1');
     </script>
 
-    <!-- ProfilePage Schema for Enhanced Person SEO -->
+    <!-- Structured data: who this site is about (read by search engines and AI assistants) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "mainEntity": {
-        "@type": "Person",
-        "@id": "https://tusharbatra.com/#person",
-        "name": "Tushar Batra",
-        "alternateName": "TB",
-        "identifier": "tushar0837"
-      },
-      "name": "Tushar Batra - Professional Portfolio",
-      "url": "https://tusharbatra.com",
-      "dateCreated": "2024-01-01",
-      "dateModified": "2025-11-16",
-      "inLanguage": "en-US"
-    }
-    </script>
-
-    <!-- Website Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Tushar Batra Portfolio",
-      "alternateName": "Tushar Batra - Staff Software Engineer",
-      "url": "https://tusharbatra.com",
-      "description": "Professional portfolio of Tushar Batra, Staff Software Engineer specializing in AI Agent Development, React, Python, and Cloud Technologies",
-      "author": {
-        "@type": "Person",
-        "name": "Tushar Batra"
-      },
-      "inLanguage": "en-US",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://tusharbatra.com/?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-
-    <!-- Breadcrumb Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
+      "@graph": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://tusharbatra.com"
+          "@type": "Person",
+          "@id": "https://tusharbatra.co.in/#person",
+          "name": "Tushar Batra",
+          "url": "https://tusharbatra.co.in/",
+          "image": "https://tusharbatra.co.in/headshot.jpg",
+          "jobTitle": "Staff Software Engineer",
+          "description": "Staff Software Engineer with 11 years of experience, 8 of them in the US real-estate brokerage and mortgage industry. Builds AI agents and AI-powered workflow automation, Python and FastAPI backend services and integrations, and full-stack React applications; leads and mentors engineering teams.",
+          "worksFor": { "@type": "Organization", "name": "Flyhomes", "url": "https://www.flyhomes.com/" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Guru Nanak Dev University, Amritsar" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN" },
+          "email": "mailto:tushar0837@gmail.com",
+          "sameAs": [
+            "https://www.linkedin.com/in/tushar0837/",
+            "https://github.com/tushar0837"
+          ],
+          "knowsLanguage": ["English", "Hindi", "Punjabi"],
+          "knowsAbout": [
+            "AI agents",
+            "Agentic AI",
+            "AI workflow automation",
+            "Large language models (LLMs)",
+            "Retrieval-augmented generation (RAG)",
+            "LangGraph",
+            "LangChain",
+            "OpenAI GPT",
+            "Python",
+            "FastAPI",
+            "Django",
+            "Flask",
+            "Ruby on Rails",
+            "React",
+            "React Native",
+            "Microservices",
+            "Third-party API integrations",
+            "PostgreSQL",
+            "Redis",
+            "Kafka",
+            "AWS",
+            "Google Cloud",
+            "Docker",
+            "CI/CD",
+            "System design",
+            "Engineering leadership and mentoring",
+            "Real-estate and mortgage technology"
+          ],
+          "hasOccupation": {
+            "@type": "Occupation",
+            "name": "Staff Software Engineer",
+            "occupationalCategory": "15-1252.00 Software Developers",
+            "skills": "AI agents, AI workflow automation, LLM applications, RAG, Python, FastAPI, backend and platform engineering, microservices, full-stack development with React, engineering leadership"
+          },
+          "award": [
+            "Developer of the Month, Flyhomes",
+            "Star of the Month, Capgemini",
+            "Meritorious Performance Award, Capgemini"
+          ]
         },
         {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Book a Meeting",
-          "item": "https://tusharbatra.com/#book-meeting"
+          "@type": "WebSite",
+          "@id": "https://tusharbatra.co.in/#website",
+          "url": "https://tusharbatra.co.in/",
+          "name": "Tushar Batra",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://tusharbatra.co.in/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://tusharbatra.co.in/#profile",
+          "url": "https://tusharbatra.co.in/",
+          "name": "Tushar Batra — Staff Software Engineer",
+          "inLanguage": "en",
+          "dateModified": "2026-12-03",
+          "isPartOf": { "@id": "https://tusharbatra.co.in/#website" },
+          "mainEntity": { "@id": "https://tusharbatra.co.in/#person" }
         }
       ]
     }
     </script>
-
-    <!-- ProfessionalService Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tushar Batra - Software Development Services",
-      "url": "https://tusharbatra.com",
-      "logo": "https://tusharbatra.com/pp.png",
-      "image": "https://tusharbatra.com/pp.png",
-      "description": "Professional software development services specializing in Full Stack Development, AI Agent Development, React, Python, and Cloud Solutions",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "addressCountry": "IN"
-      },
-      "areaServed": {
-        "@type": "Place",
-        "name": "Worldwide"
-      },
-      "serviceType": [
-        "Full Stack Development",
-        "AI Agent Development",
-        "Web Application Development",
-        "Mobile App Development",
-        "Cloud Architecture",
-        "AI Integration",
-        "Technical Consulting"
-      ],
-      "providerMobility": "dynamic"
-    }
-    </script>
-
-    <!-- FAQ Schema for better search results -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What technologies does Tushar Batra specialize in?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Tushar Batra specializes in Full Stack Development with expertise in LangGraph, AI Agents, RAG systems, React, React Native, Ruby on Rails, Python, AWS, Google Cloud, and Kafka. He has 11 years of professional experience building scalable applications."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What AI technologies does Tushar Batra work with?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Tushar works extensively with AI technologies including LangGraph for agent workflows, RAG (Retrieval-Augmented Generation) systems, LangChain, OpenAI, Gemini AI, and custom AI agent development for various business applications."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I hire Tushar Batra for my project?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You can book a meeting directly through the portfolio website at https://tusharbatra.com/#book-meeting to discuss your project requirements and get started."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What kind of projects has Tushar Batra worked on?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Tushar has worked on full stack web applications, mobile apps using React Native, AI-powered chatbots and agents, cloud infrastructure on AWS and Google Cloud, microservices architecture, and product architecture consulting for various industries."
-          }
-        }
-      ]
-    }
-    </script>
-
-    <title>Tushar Batra | Staff Software Engineer (Backend & AI) | React, Python, AI Integration | 11 Years Experience</title>
   </head>
   <body>
-    <!--Start of Tawk.to Script-->
-    <!-- Disabled in favor of custom AI Assistant
-<script type="text/javascript">
-  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-  (function(){
-  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-  s1.async=true;
-  s1.src='https://embed.tawk.to/670826364304e3196acfb0bd/1i9rtahu4';
-  s1.charset='UTF-8';
-  s1.setAttribute('crossorigin','*');
-  s0.parentNode.insertBefore(s1,s0);
-  })();
-  </script>
-    -->
-  <!--End of Tawk.to Script-->
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      Tushar Batra — Staff Software Engineer. AI agents and workflow automation, Python/FastAPI backends,
+      full-stack React. Email: tushar0837@gmail.com · Résumé: https://tusharbatra.co.in/resume
+    </noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>
