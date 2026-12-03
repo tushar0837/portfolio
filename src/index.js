@@ -5,11 +5,14 @@ import App from './App';
 import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import reportWebVitals from './reportWebVitals';
 
+const RESUME_VERSION = '2026-12-03';
+
 const Resume = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-      const pdfUrl = `/Resume_TusharBatra.pdf`;
+      // Bump RESUME_VERSION whenever the PDF changes so browsers fetch the new file
+      const pdfUrl = `/Resume_TusharBatra.pdf?v=${RESUME_VERSION}`;
 
       // Redirect to the PDF file
       window.location.href = pdfUrl;
